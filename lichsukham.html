@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết Xét nghiệm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+        }
+        
+        .header-meta {
+            text-align: right;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .header-meta p {
+            margin: 5px 0;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #667eea;
+            border-radius: 2px;
+        }
+        
+        .result-item {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .result-item.normal {
+            border-left-color: #22c55e;
+        }
+        
+        .result-item.warning {
+            border-left-color: #f59e0b;
+        }
+        
+        .result-item.danger {
+            border-left-color: #ef4444;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .result-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 3px;
+        }
+        
+        .result-status {
+            font-size: 13px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .status-normal {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .appointment-card {
+            background: #f8f9ff;
+            border: 2px solid #e0e7ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .appointment-card strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .appointment-time {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .notification-card {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .notification-card.info {
+            background: #dbeafe;
+            border-left-color: #0284c7;
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .notification-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .notification-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: #5568d3;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('exam')">Xét nghiệm gần nhất</button>
+            <button class="tab-btn" onclick="switchTab('history')">Lịch sử khám</button>
+            <button class="tab-btn" onclick="switchTab('notification')">Thông báo mới</button>
+        </div>
+        
+        <!-- TAB 1: XÉT NGHIỆM GẦN NHẤT -->
+        <div id="exam" class="content active">
+            <div class="header">
+                <div>
+                    <h1>🔬 Xét nghiệm gần nhất</h1>
+                </div>
+                <div class="header-meta">
+                    <p><strong>Ngày xét nghiệm:</strong> 15/11/2024</p>
+                    <p><strong>Cơ sở:</strong> Bệnh viện Đại học Y</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Chỉ số máu toàn phần</div>
+                
+                <div class="result-item normal">
+                    <div>
+                        <div class="result-label">Hemoglobin</div>
+                        <div class="result-value">14.2 g/dL</div>
+                    </div>
+                    <div class="result-status status-normal">Bình thường</div>
+                </div>
+                
+                <div class="result-item normal">
+                    <div>
+                        <div class="result-label">Hematocrit</div>
+                        <div class="result-value">42%</div>
+                    </div>
+                    <div class="result-status status-normal">Bình thường</div>
+                </div>
+                
+                <div class="result-item normal">
+                    <div>
+                        <div class="result-label">Platelet</div>
+                        <div class="result-value">250 K/μL</div>
+                    </div>
+                    <div class="result-status status-normal">Bình thường</div>
+                </div>
+                
+                <div class="result-item warning">
+                    <div>
+                        <div class="result-label">Bạch cầu (WBC)</div>
+                        <div class="result-value">7.8 K/μL</div>
+                    </div>
+                    <div class="result-status status-warning">Cần theo dõi</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Chỉ số hóa học máu</div>
+                
+                <div class="result-item normal">
+                    <div>
+                        <div class="result-label">Glucose (Đường huyết)</div>
+                        <div class="result-value">95 mg/dL</div>
+                    </div>
+                    <div class="result-status status-normal">Bình thường</div>
+                </div>
+                
+                <div class="result-item normal">
+                    <div>
+                        <div class="result-label">Cholesterol tổng</div>
+                        <div class="result-value">180 mg/dL</div>
+                    </div>
+                    <div class="result-status status-normal">Bình thường</div>
+                </div>
+                
+                <div class="result-item warning">
+                    <div>
+                        <div class="result-label">LDL Cholesterol</div>
+                        <div class="result-value">125 mg/dL</div>
+                    </div>
+                    <div class="result-status status-warning">Cần theo dõi</div>
+                </div>
+                
+                <div class="result-item normal">
+                    <div>
+                        <div class="result-label">HDL Cholesterol</div>
+                        <div class="result-value">55 mg/dL</div>
+                    </div>
+                    <div class="result-status status-normal">Bình thường</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Kết luận</div>
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 6px; color: #333; line-height: 1.6;">
+                    Tổng thể các chỉ số xét nghiệm có xu hướng bình thường. Tuy nhiên, bạch cầu và LDL cholesterol có xu hướng hơi cao, cần tiếp tục theo dõi trong những lần xét nghiệm tiếp theo. Hãy duy trì chế độ ăn uống lành mạnh và tập thể dục thường xuyên.
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 2: LỊCH SỬ KHÁM -->
+        <div id="history" class="content">
+            <div class="header">
+                <div>
+                    <h1>📋 Lịch sử khám</h1>
+                </div>
+                <div class="header-meta">
+                    <p><strong>Tổng số lần khám:</strong> 12 lần</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Khám tổng quát gần đây</div>
+                
+                <div class="appointment-card">
+                    <strong>🏥 Khám tổng quát - 15/11/2024</strong>
+                    <div class="appointment-time">
+                        <p><strong>Bác sĩ:</strong> Dr. Nguyễn Văn A</p>
+                        <p><strong>Địa điểm:</strong> Bệnh viện Đại học Y</p>
+                        <p><strong>Chẩn đoán:</strong> Sức khỏe tốt</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <strong>🦷 Khám nha khoa - 08/11/2024</strong>
+                    <div class="appointment-time">
+                        <p><strong>Bác sĩ:</strong> Dr. Trần Thị B</p>
+                        <p><strong>Địa điểm:</strong> Phòng khám nha khoa Smile</p>
+                        <p><strong>Chẩn đoán:</strong> Vệ sinh răng miệng tốt</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <strong>👁️ Khám mắt - 25/10/2024</strong>
+                    <div class="appointment-time">
+                        <p><strong>Bác sĩ:</strong> Dr. Phạm Văn C</p>
+                        <p><strong>Địa điểm:</strong> Bệnh viện Mắt Hà Nội</p>
+                        <p><strong>Chẩn đoán:</strong> Thị lực bình thường, không cần kính</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <strong>💓 Khám tim mạch - 10/10/2024</strong>
+                    <div class="appointment-time">
+                        <p><strong>Bác sĩ:</strong> Dr. Đặng Văn D</p>
+                        <p><strong>Địa điểm:</strong> Bệnh viện Đại học Y</p>
+                        <p><strong>Chẩn đoán:</strong> Huyết áp bình thường</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <strong>🫀 Siêu âm tim - 28/09/2024</strong>
+                    <div class="appointment-time">
+                        <p><strong>Bác sĩ:</strong> Dr. Lê Thị E</p>
+                        <p><strong>Địa điểm:</strong> Bệnh viện Đại học Y</p>
+                        <p><strong>Chẩn đoán:</strong> Tim khỏe mạnh, không có bất thường</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Lịch khám sắp tới</div>
+                
+                <div class="appointment-card" style="background: #fef3c7; border-color: #fcd34d;">
+                    <strong>📅 Khám tổng quát - 15/12/2024</strong>
+                    <div class="appointment-time">
+                        <p><strong>Thời gian:</strong> 14:30</p>
+                        <p><strong>Bác sĩ:</strong> Dr. Nguyễn Văn A</p>
+                        <p><strong>Địa điểm:</strong> Bệnh viện Đại học Y</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 3: THÔNG BÁO MỚI -->
+        <div id="notification" class="content">
+            <div class="header">
+                <div>
+                    <h1>🔔 Thông báo mới</h1>
+                </div>
+                <div class="header-meta">
+                    <p><strong>Tổng số thông báo:</strong> 8</p>
+                    <p><strong>Chưa đọc:</strong> 2</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Thông báo quan trọng</div>
+                
+                <div class="notification-card">
+                    <div class="notification-title">⚠️ Kết quả xét nghiệm đã sẵn sàng</div>
+                    <div class="notification-text">
+                        Kết quả xét nghiệm máu từ ngày 15/11/2024 đã có. Vui lòng kiểm tra chi tiết để đảm bảo sức khỏe.
+                    </div>
+                    <div class="notification-time">Hôm nay 14:30</div>
+                </div>
+                
+                <div class="notification-card info">
+                    <div class="notification-title">💊 Nhắc nhở tái khám</div>
+                    <div class="notification-text">
+                        Bạn có lịch khám tổng quát vào ngày 15/12/2024 lúc 14:30. Vui lòng chuẩn bị sẵn sàng và đến đúng giờ.
+                    </div>
+                    <div class="notification-time">Hôm nay 09:15</div>
+                </div>
+                
+                <div class="notification-card">
+                    <div class="notification-title">🎯 Mục tiêu sức khỏe đạt được</div>
+                    <div class="notification-text">
+                        Chúc mừng! Bạn đã đạt được mục tiêu giảm cân 2kg trong tháng. Tiếp tục duy trì chế độ lành mạnh.
+                    </div>
+                    <div class="notification-time">Hôm qua 10:45</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Thông báo khác</div>
+                
+                <div class="notification-card info">
+                    <div class="notification-title">ℹ️ Cập nhật ứng dụng</div>
+                    <div class="notification-text">
+                        Phiên bản mới của ứng dụng đã sẵn sàng. Hãy cập nhật để có những tính năng mới và cải thiện hiệu suất.
+                    </div>
+                    <div class="notification-time">2 ngày trước</div>
+                </div>
+                
+                <div class="notification-card">
+                    <div class="notification-title">📝 Yêu cầu bổ sung thông tin</div>
+                    <div class="notification-text">
+                        Hồ sơ sức khỏe của bạn cần bổ sung một số thông tin để đơn giản hóa việc quản lý. Vui lòng cập nhật.
+                    </div>
+                    <div class="notification-time">5 ngày trước</div>
+                </div>
+                
+                <div class="notification-card info">
+                    <div class="notification-title">ℹ️ Chiến dịch khám sức khỏe miễn phí</div>
+                    <div class="notification-text">
+                        Bệnh viện Đại học Y đang tổ chức khám sức khỏe miễn phí vào cuối tháng. Đăng ký ngay để nhận ưu đãi.
+                    </div>
+                    <div class="notification-time">1 tuần trước</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function switchTab(tabName) {
+            // Ẩn tất cả content
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Bỏ active từ tất cả nút
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Hiển thị tab được chọn
+            document.getElementById(tabName).classList.add('active');
+            
+            // Thêm active vào nút được click
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

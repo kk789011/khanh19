@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chia sẻ hồ sơ - E-Medical Records</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Specific styles for chiase.html */
+    .form-card {
+      background-color: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      max-width: 600px;
+      margin: 0 auto 60px auto;
+    }
+    
+    .form-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    
+    .form-desc {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    
+    .form-section {
+      margin-bottom: 28px;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .action-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+    }
+    
+    /* Table styling */
+    .sharing-table {
+      margin-top: 40px;
+    }
+    
+    .status-active {
+      color: #27ae60;
+      font-weight: 600;
+    }
+    
+    .status-expired {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+    
+    .status-pending {
+      color: #f39c12;
+      font-weight: 600;
+    }
+    
+    .action-link {
+      color: #2B7BE4;
+      cursor: pointer;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    
+    .action-link:hover {
+      color: #1e5bb8;
+    }
+    
+    .info-box {
+      background-color: #e3eefd;
+      border-left: 4px solid #2B7BE4;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: #2B7BE4;
+    }
+    
+    .info-box strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">📋</div>
+        <span>
+DNU-Medical Records</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="hosobenhan.html">Hồ sơ bệnh án</a></li>
+          <li><a href="chiase.html" class="active">Chia sẻ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== BANNER ========== -->
+  <section class="banner">
+    <h1>Chia sẻ hồ sơ bệnh án 🔗</h1>
+    <p>Quản lý quyền truy cập vào hồ sơ của bạn một cách an toàn và tiện lợi</p>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="container">
+    <!-- Thông tin hướng dẫn -->
+    <div class="info-box">
+      <strong>🔒 Bảo mật</strong>
+      Tất cả liên kết chia sẻ đều được mã hóa và chỉ có thể truy cập bởi những người bạn chỉ định. 
+      Bạn có thể thu hồi quyền truy cập bất kỳ lúc nào.
+    </div>
+
+    <!-- PHẦN 1: Form tạo liên kết chia sẻ -->
+    <section>
+      <div class="form-card">
+        <h2 class="form-title">Tạo liên kết chia sẻ mới</h2>
+        <p class="form-desc">Nhập thông tin bác sĩ hoặc cơ sở y tế để chia sẻ hồ sơ</p>
+        
+        <!-- Form -->
+        <form>
+          <div class="form-section">
+            <div class="form-group">
+              <label>📧 Email bác sĩ / Cơ sở y tế *</label>
+              <input type="email" placeholder="doctor@hospital.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label>👤 Họ tên (tùy chọn)</label>
+              <input type="text" placeholder="Dr. Trần Thị Hương">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-group">
+              <label>🔐 Quyền truy cập *</label>
+              <select required>
+                <option value="">-- Chọn quyền --</option>
+                <option value="view">Xem toàn bộ hồ sơ</option>
+                <option value="view_limited">Xem bệnh sử & xét nghiệm</option>
+                <option value="view_recent">Xem chỉ kết quả gần đây</option>
+                <option value="edit">Chỉnh sửa bệnh sử</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>⏰ Thời hạn hợp lệ *</label>
+              <select required>
+                <option value="">-- Chọn thời hạn --</option>
+                <option value="7days">7 ngày</option>
+                <option value="14days">14 ngày</option>
+                <option value="30days">30 ngày</option>
+                <option value="90days">90 ngày</option>
+                <option value="1year">1 năm</option>
+                <option value="forever">Không hạn</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-group">
+              <label>📝 Ghi chú (tùy chọn)</label>
+              <textarea placeholder="VD: Chia sẻ cho bác sĩ tư vấn..." style="min-height: 80px;"></textarea>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn btn-primary">Tạo liên kết chia sẻ</button>
+            <button type="reset" class="btn btn-secondary">Đặt lại</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PHẦN 2: Bảng lịch sử chia sẻ -->
+    <section class="sharing-table">
+      <h2 class="section-title">Lịch sử chia sẻ</h2>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>👤 Người nhận</th>
+              <th>🔐 Quyền truy cập</th>
+              <th>⏰ Hết hạn</th>
+              <th>📊 Trạng thái</th>
+              <th>⚙️ Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Dr. Trần Thị Hương</strong><br>
+                <span style="font-size: 12px; color: #999;">hương@benhvienducviet.com</span>
+              </td>
+              <td>Xem toàn bộ hồ sơ</td>
+              <td>20/02/2025</td>
+              <td><span class="status-active">✓ Đang hoạt động</span></td>
+              <td>
+                <span class="action-link">Chỉnh sửa</span> | <span class="action-link">Thu hồi</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>Dr. Phạm Văn Kiên</strong><br>
+                <span style="font-size: 12px; color: #999;">kien@benhvientrungvo.com</span>
+              </td>
+              <td>Xem bệnh sử & xét nghiệm</td>
+              <td>15/01/2025</td>
+              <td><span class="status-expired">✗ Đã hết hạn</span></td>
+              <td>
+                <span class="action-link">Gia hạn</span> | <span class="action-link">Xóa</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>Bệnh viện Đại học Y</strong><br>
+                <span style="font-size: 12px; color: #999;">admin@benhvienduy.edu.vn</span>
+              </td>
+              <td>Xem chỉ kết quả gần đây</td>
+              <td>05/03/2025</td>
+              <td><span class="status-active">✓ Đang hoạt động</span></td>
+              <td>
+                <span class="action-link">Chỉnh sửa</span> | <span class="action-link">Thu hồi</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>Dr. Lê Quang Hợp</strong><br>
+                <span style="font-size: 12px; color: #999;">hop.le@heartclinic.vn</span>
+              </td>
+              <td>Xem toàn bộ hồ sơ</td>
+              <td>Không hạn</td>
+              <td><span class="status-active">✓ Đang hoạt động</span></td>
+              <td>
+                <span class="action-link">Chỉnh sửa</span> | <span class="action-link">Thu hồi</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>Dr. Nguyễn Văn Minh</strong><br>
+                <span style="font-size: 12px; color: #999;">minh@clinic123.com</span>
+              </td>
+              <td>Chỉnh sửa bệnh sử</td>
+              <td>01/02/2025</td>
+              <td><span class="status-pending">⏳ Chờ xác nhận</span></td>
+              <td>
+                <span class="action-link">Hủy yêu cầu</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>Cơ sở y tế Bình Triệu</strong><br>
+                <span style="font-size: 12px; color: #999;">contact@binh-trieu.com</span>
+              </td>
+              <td>Xem bệnh sử & xét nghiệm</td>
+              <td>10/01/2025</td>
+              <td><span class="status-expired">✗ Đã hết hạn</span></td>
+              <td>
+                <span class="action-link">Gia hạn</span> | <span class="action-link">Xóa</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Thông tin hữu ích -->
+    <section style="margin-top: 60px; margin-bottom: 60px;">
+      <h2 class="section-title">Hướng dẫn & Thông tin</h2>
+      
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size: 18px; color: #333; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <span>🔐</span> Các mức quyền truy cập
+          </h3>
+          <ul style="font-size: 14px; color: #666; line-height: 1.8; list-style: none;">
+            <li><strong style="color: #333;">📖 Xem toàn bộ:</strong> Truy cập tất cả thông tin hồ sơ</li>
+            <li style="margin-top: 8px;"><strong style="color: #333;">🔍 Xem hạn chế:</strong> Chỉ xem bệnh sử & xét nghiệm</li>
+            <li style="margin-top: 8px;"><strong style="color: #333;">📌 Xem gần đây:</strong> Chỉ kết quả 30 ngày gần nhất</li>
+            <li style="margin-top: 8px;"><strong style="color: #333;">✏️ Chỉnh sửa:</strong> Có thể cập nhật bệnh sử</li>
+          </ul>
+        </div>
+        
+        <div class="card">
+          <h3 style="font-size: 18px; color: #333; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+            <span>⏰</span> Quản lý thời hạn
+          </h3>
+          <ul style="font-size: 14px; color: #666; line-height: 1.8; list-style: none;">
+            <li><strong style="color: #333;">🔄 Gia hạn:</strong> Cấp thêm thời gian truy cập mà không cần tạo lại</li>
+            <li style="margin-top: 8px;"><strong style="color: #333;">🚫 Thu hồi:</strong> Dừng truy cập ngay lập tức</li>
+            <li style="margin-top: 8px;"><strong style="color: #333;">⚠️ Hết hạn:</strong> Liên kết tự động mất hiệu lực sau thời gian quy định</li>
+            <li style="margin-top: 8px;"><strong style="color: #333;">♾️ Không hạn:</strong> Liên kết luôn có hiệu lực cho đến khi thu hồi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>&copy; 2025 DNU-Medical Records. Bảo vệ sức khỏe của bạn là ưu tiên của chúng tôi.</p>
+  </footer>
+</body>
+</html>

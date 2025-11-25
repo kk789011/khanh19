@@ -1,0 +1,35 @@
+.page-box {
+    margin-top: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1.5px solid #d4e6ff;
+    width: 450px;
+}
+
+.page-box label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+.page-box input,
+.page-box select,
+.page-box textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1.2px solid #bcd6ff;
+}
+
+.btn {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #2f80ed;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}

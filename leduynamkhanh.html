@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ - DNU-Medical Records</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    
+    /* Specific styles for index.html */
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-box {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2B7BE4;
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      font-size: 13px;
+      color: #999;
+      font-weight: 500;
+    }
+    
+    .quick-action {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    
+    .action-btn {
+      background-color: white;
+      border: 2px solid #2B7BE4;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #2B7BE4;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .action-btn:hover {
+      background-color: #2B7BE4;
+      color: white;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+ 
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">📋</div>
+        <span>DNU-Medical Records</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Trang chủ</a></li>
+          <li><a href="hosobenhan.html">Hồ sơ bệnh án</a></li>
+          <li><a href="sharing.html">Chia sẻ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+ 
+  <section class="banner">
+    <h1>Chào mừng bạn trở lại 👋</h1>
+    <p>Quản lý hồ sơ bệnh án điện tử của bạn một cách an toàn và hiệu quả</p>
+  </section>
+
+  
+  <main class="container">
+   
+    <div class="dashboard-stats">
+      <div class="stat-box">
+        <div class="stat-number">24</div>
+        <div class="stat-label">Lần khám năm nay</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Xét nghiệm gần đây</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Đơn thuốc hiện hành</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Thông báo mới</div>
+      </div>
+    </div>
+
+   
+    <h2 class="section-title">Hành động nhanh</h2>
+   <div class="quick-actions">
+
+    <a href="1.html" class="action-box">
+        <span class="icon">📅</span>
+        <span class="text">Đặt lịch hẹn</span>
+    </a>
+
+    <a href="2.html" class="action-box">
+        <span class="icon">🧪</span>
+        <span class="text">Yêu cầu xét nghiệm</span>
+    </a>
+
+    <a href="3.html" class="action-box">
+        <span class="icon">📄</span>
+        <span class="text">Tải đơn thuốc</span>
+    </a>
+
+    <a href="4.html" class="action-box">
+        <span class="icon">📞</span>
+        <span class="text">Liên hệ bác sĩ</span>
+    </a>
+
+</div>
+
+   
+    <h2 class="section-title">Tổng quan</h2>
+    <div class="grid-3">
+    
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔬</div>
+          <div>
+            <div class="card-title">Xét nghiệm gần nhất</div>
+            <div class="card-subtitle">Cập nhật 2 ngày trước</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <p><strong>Đo chỉ số toàn phần</strong></p>
+          <p style="margin-top: 12px; font-size: 14px; color: #666;">
+            Hemoglobin: 14.2 g/dL<br>
+            Hematocrit: 42%<br>
+            Platelet: 250 K/µL
+          </p>
+        </div>
+        <div class="card-footer">
+          <a href="lichsukham.html" style="color: #2B7BE4; font-weight: 600;">Xem chi tiết →</a>
+        </div>
+      </div>
+
+     
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏥</div>
+          <div>
+            <div class="card-title">Lịch sử khám</div>
+            <div class="card-subtitle">3 lần khám gần đây</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <p><strong>15/11/2024</strong> - Khám tổng quát</p>
+          <p style="margin-top: 12px; font-size: 14px; color: #666;">
+            Địa điểm: Bệnh viện Đại học Y<br>
+            Bác sĩ: Dr. Nguyễn Văn A<br>
+            Tình trạng: ✓ Hoàn thành
+          </p>
+        </div>
+        <div class="card-footer">
+          <a href="lichsukham.html" style="color: #2B7BE4; font-weight: 600;">Xem tất cả →</a>
+        </div>
+      </div>
+
+      
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔔</div>
+          <div>
+            <div class="card-title">Thông báo mới</div>
+            <div class="card-subtitle">2 thông báo chưa đọc</div>
+          </div>
+        </div>
+        <div class="card-content">
+          <p style="margin-bottom: 12px;">
+            <strong>Nhắc nhở tái khám</strong><br>
+            <span style="font-size: 13px; color: #999;">Hôm nay 14:30</span>
+          </p>
+          <p style="font-size: 14px; color: #666;">
+            Kết quả xét nghiệm đã sẵn sàng để tải về. Vui lòng kiểm tra.
+          </p>
+        </div>
+        <div class="card-footer">
+          <a href="lichsukham.html" style="color: #2B7BE4; font-weight: 600;">Xem tất cả →</a>
+        </div>
+      </div>
+    </div>
+
+   
+    <section style="margin-top: 60px; margin-bottom: 60px;">
+      <h2 class="section-title">Lời khuyên sức khỏe</h2>
+      <div class="card">
+        <div style="display: flex; gap: 16px; align-items: flex-start;">
+          <div style="font-size: 48px;">💡</div>
+          <div>
+            <h3 style="font-size: 18px; color: #333; margin-bottom: 8px;">Duy trì lối sống lành mạnh</h3>
+            <p style="color: #666; font-size: 15px; line-height: 1.6;">
+              Theo dõi đều đặn các chỉ số sức khỏe, uống đủ nước, tập thể dục hàng ngày và ăn uống cân bằng để 
+              duy trì sức khỏe tối ưu. Hãy thực hiện các buổi khám sức khỏe định kỳ để phát hiện sớm bất kỳ vấn đề nào.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ 
+  <footer>
+    <p>&copy; 2025 DNU-Medical Records Bảo vệ sức khỏe của bạn là ưu tiên của chúng tôi.</p>
+  </footer>
+</body>
+</html>

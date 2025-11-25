@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ bệnh án - E-Medical Records</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Specific styles for hosobenhan.html */
+    .record-header {
+      background-color: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    
+    .record-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .patient-status {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .prescription-card {
+      background-color: white;
+      border: 1px solid #e0e5ec;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .prescription-card:hover {
+      border-color: #2B7BE4;
+      box-shadow: 0 2px 8px rgba(43, 123, 228, 0.1);
+    }
+    
+    .prescription-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    
+    .prescription-name {
+      font-weight: 600;
+      color: #333;
+      font-size: 15px;
+    }
+    
+    .prescription-dose {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    
+    .prescription-usage {
+      font-size: 13px;
+      color: #2B7BE4;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">📋</div>
+        <span>
+DNU-Medical Records</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="hosobenhan.html" class="active">Hồ sơ bệnh án</a></li>
+          <li><a href="sharing.html">Chia sẻ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== BANNER ========== -->
+  <section class="banner">
+    <h1>Hồ sơ bệnh án điện tử 📋</h1>
+    <p>Toàn bộ lịch sử y tế của bạn được lưu trữ an toàn tại đây</p>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="container">
+    <!-- Record Header -->
+    <div class="record-header">
+      <div class="record-header-top">
+        <div>
+          <h2 style="font-size: 24px; color: #333; margin-bottom: 8px;">Hồ sơ của: Nguyễn Văn Bình</h2>
+          <p style="font-size: 14px; color: #999;">Mã bệnh nhân: BN-2024-001234</p>
+        </div>
+        <div class="patient-status">
+          <span class="badge badge-success">Khỏe mạnh</span>
+          <span class="badge badge-primary">Cập nhật hôm nay</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout: 2 cột -->
+    <div class="grid-2">
+      <!-- CỘT TRÁI: Thông tin bệnh nhân -->
+      <div>
+        <h2 class="section-title">Thông tin bệnh nhân</h2>
+        
+        <div class="card">
+          <div class="patient-info">
+            <div class="patient-avatar">👨</div>
+            <div class="patient-details">
+              <div class="patient-name">Nguyễn Văn Bình</div>
+              <div class="patient-row">
+                <div class="patient-row-label">Tuổi:</div>
+                <div class="patient-row-value">35 tuổi</div>
+              </div>
+              <div class="patient-row">
+                <div class="patient-row-label">Giới tính:</div>
+                <div class="patient-row-value">Nam</div>
+              </div>
+              <div class="patient-row">
+                <div class="patient-row-label">Nhóm máu:</div>
+                <div class="patient-row-value">O+</div>
+              </div>
+              <div class="patient-row">
+                <div class="patient-row-label">Ngày sinh:</div>
+                <div class="patient-row-value">15/03/1989</div>
+              </div>
+              <div class="patient-row">
+                <div class="patient-row-label">Số CMND:</div>
+                <div class="patient-row-value">123456789</div>
+              </div>
+              <div class="patient-row">
+                <div class="patient-row-label">Địa chỉ:</div>
+                <div class="patient-row-value">123 Đường Nguyễn Huệ, Q.1, TP.HCM</div>
+              </div>
+              <div class="patient-row">
+                <div class="patient-row-label">Điện thoại:</div>
+                <div class="patient-row-value">0123456789</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dị ứng -->
+        <h3 class="section-title" style="margin-top: 40px;">Dị ứng</h3>
+        <div class="card">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <span style="font-size: 24px;">⚠️</span>
+            <strong>Amoxicillin</strong>
+            <span class="badge badge-danger">Nghiêm trọng</span>
+          </div>
+          <p style="font-size: 14px; color: #666;">Gây phát ban và ngứa ngáy. Tránh hoàn toàn.</p>
+          
+          <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #f2f4f9;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 24px;">🌰</span>
+              <strong>Hạt phỉ</strong>
+              <span class="badge badge-warning">Vừa phải</span>
+            </div>
+            <p style="font-size: 14px; color: #666; margin-top: 8px;">Gây khó thở và sưng mặt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: Lịch sử bệnh + Xét nghiệm -->
+      <div>
+        <!-- Lịch sử bệnh -->
+        <h2 class="section-title">Lịch sử bệnh</h2>
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">20/11/2024</div>
+              <div class="timeline-title">Khám tổng quát</div>
+              <div class="timeline-desc">
+                Bác sĩ: Dr. Trần Thị Hương<br>
+                Tình trạng: Bình thường. Huyết áp 120/80 mmHg.
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-date">15/11/2024</div>
+              <div class="timeline-title">Xét nghiệm máu</div>
+              <div class="timeline-desc">
+                Bác sĩ: Dr. Phạm Văn Kiên<br>
+                Tình trạng: Kết quả bình thường. Đợi kết quả chi tiết.
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-date">10/11/2024</div>
+              <div class="timeline-title">Siêu âm tim</div>
+              <div class="timeline-desc">
+                Bác sĩ: Dr. Lê Quang Hợp<br>
+                Tình trạng: Không phát hiện bất thường.
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-date">05/11/2024</div>
+              <div class="timeline-title">Tái khám theo dõi</div>
+              <div class="timeline-desc">
+                Bác sĩ: Dr. Nguyễn Văn A<br>
+                Tình trạng: Tốt hơn. Tiếp tục uống thuốc.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Danh sách xét nghiệm -->
+    <h2 class="section-title">Kết quả xét nghiệm gần đây</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>📅 Ngày</th>
+            <th>🔬 Loại xét nghiệm</th>
+            <th>📊 Kết quả chính</th>
+            <th>📄 Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>15/11/2024</td>
+            <td>Đo chỉ số toàn phần</td>
+            <td>Hemoglobin: 14.2 g/dL</td>
+            <td><span class="badge badge-success">Bình thường</span></td>
+          </tr>
+          <tr>
+            <td>12/11/2024</td>
+            <td>Xét nghiệm hóa sinh máu</td>
+            <td>Glucose: 95 mg/dL, Cholesterol: 180 mg/dL</td>
+            <td><span class="badge badge-success">Bình thường</span></td>
+          </tr>
+          <tr>
+            <td>08/11/2024</td>
+            <td>Xét nghiệm nước tiểu</td>
+            <td>Không phát hiện bất thường</td>
+            <td><span class="badge badge-success">Bình thường</span></td>
+          </tr>
+          <tr>
+            <td>01/11/2024</td>
+            <td>Chụp X-quang ngực</td>
+            <td>Phổi bình thường, không có dịch</td>
+            <td><span class="badge badge-success">Bình thường</span></td>
+          </tr>
+          <tr>
+            <td>25/10/2024</td>
+            <td>ECG (Điện tâm đồ)</td>
+            <td>Nhịp tim 72 lần/phút, bình thường</td>
+            <td><span class="badge badge-success">Bình thường</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Đơn thuốc hiện hành -->
+    <h2 class="section-title">Đơn thuốc hiện hành</h2>
+    <div>
+      <div class="prescription-card">
+        <div class="prescription-header">
+          <span class="prescription-name">Lisinopril</span>
+          <span class="badge badge-primary">Đang dùng</span>
+        </div>
+        <div class="prescription-dose">💊 Liều: 10mg</div>
+        <div class="prescription-usage">📋 Sử dụng: Hàng ngày, sáng 1 viên</div>
+        <p style="font-size: 13px; color: #999; margin-top: 8px;">Bắt đầu: 01/10/2024 | Hết hạn: 01/04/2025</p>
+      </div>
+      
+      <div class="prescription-card">
+        <div class="prescription-header">
+          <span class="prescription-name">Atorvastatin</span>
+          <span class="badge badge-primary">Đang dùng</span>
+        </div>
+        <div class="prescription-dose">💊 Liều: 20mg</div>
+        <div class="prescription-usage">📋 Sử dụng: Hàng tối, 1 viên trước khi ngủ</div>
+        <p style="font-size: 13px; color: #999; margin-top: 8px;">Bắt đầu: 15/09/2024 | Hết hạn: 15/03/2025</p>
+      </div>
+      
+      <div class="prescription-card">
+        <div class="prescription-header">
+          <span class="prescription-name">Vitamin D3</span>
+          <span class="badge badge-primary">Đang dùng</span>
+        </div>
+        <div class="prescription-dose">💊 Liều: 1000 IU</div>
+        <div class="prescription-usage">📋 Sử dụng: 3 lần/tuần, bất kỳ lúc nào</div>
+        <p style="font-size: 13px; color: #999; margin-top: 8px;">Bắt đầu: 20/08/2024 | Hết hạn: 20/11/2025</p>
+      </div>
+    </div>
+
+    <!-- Tệp đính kèm -->
+    <h2 class="section-title" style="margin-top: 60px;">Tệp đính kèm</h2>
+    <div class="attachment-list">
+      <div class="attachment-card">
+        <div class="attachment-icon">📄</div>
+        <div class="attachment-name">Báo cáo khám tổng quát</div>
+        <div class="attachment-size">2.4 MB</div>
+      </div>
+      <div class="attachment-card">
+        <div class="attachment-icon">📊</div>
+        <div class="attachment-name">Kết quả xét nghiệm máu</div>
+        <div class="attachment-size">1.8 MB</div>
+      </div>
+      <div class="attachment-card">
+        <div class="attachment-icon">🖼️</div>
+        <div class="attachment-name">X-quang ngực</div>
+        <div class="attachment-size">5.2 MB</div>
+      </div>
+      <div class="attachment-card">
+        <div class="attachment-icon">🖼️</div>
+        <div class="attachment-name">Siêu âm tim</div>
+        <div class="attachment-size">4.1 MB</div>
+      </div>
+      <div class="attachment-card">
+        <div class="attachment-icon">📋</div>
+        <div class="attachment-name">Đơn thuốc cũ</div>
+        <div class="attachment-size">0.9 MB</div>
+      </div>
+      <div class="attachment-card">
+        <div class="attachment-icon">📄</div>
+        <div class="attachment-name">Hóa đơn thanh toán</div>
+        <div class="attachment-size">1.2 MB</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>&copy;2025 DNU-Medical Records. Bảo vệ sức khỏe của bạn là ưu tiên của chúng tôi.</p>
+  </footer>
+</body>
+</html>
